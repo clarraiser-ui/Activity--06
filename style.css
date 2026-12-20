@@ -1,0 +1,165 @@
+/* ---------- Base styles (all screen sizes) ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px;
+  font-family: Verdana, Geneva, sans-serif;
+  background: #eaf3f1;
+  color: #1f3b3a;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+.box {
+  padding: 32px;
+  border-radius: 16px;
+}
+
+.tag,
+.label {
+  margin: 0 0 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.2em;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 2.4rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+}
+
+.box p {
+  line-height: 1.7;
+}
+
+/* Box 1: hero */
+.box1 {
+  background: #1f4e4c;
+  color: #fff;
+}
+
+.box1 .tag {
+  color: #ffc86b;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: 1px solid #ffc86b;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+/* Boxes 2 and 3: info cards */
+.box2,
+.box3 {
+  background: #fff;
+  border: 1px solid #cfe0dc;
+}
+
+.box2 { border-top: 6px solid #f08a4b; }
+.box3 { border-top: 6px solid #4aa39a; }
+
+.icon {
+  margin-bottom: 12px;
+  font-size: 2.5rem;
+}
+
+.label {
+  color: #2f7f78;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 20px;
+  background: #1f4e4c;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #f08a4b;
+}
+
+/* ---------- VIEW 1: Desktop (901px and up) ----------
+   Box 1 is a tall panel on the left.
+   Boxes 2 and 3 are stacked on the right. */
+@media (min-width: 901px) {
+  .container {
+    grid-template-columns: 1.3fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .box1 {
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 56px 44px;
+  }
+}
+
+/* ---------- VIEW 2: Tablet (601px to 900px) ----------
+   Box 1 across the top, boxes 2 and 3 side by side below. */
+@media (min-width: 601px) and (max-width: 900px) {
+  body {
+    padding: 24px;
+  }
+
+  .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .box1 {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 28px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ---------- VIEW 3: Mobile (600px and below) ----------
+   Everything in one column. */
+@media (max-width: 600px) {
+  body {
+    padding: 14px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .box {
+    padding: 24px 20px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}
